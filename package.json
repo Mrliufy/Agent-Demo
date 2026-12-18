@@ -1,0 +1,24 @@
+{
+  "name": "opencode-agent-project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode V2 自定义 agent 配置项目",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "check": "tsx scripts/check.ts",
+    "typecheck": "tsc --noEmit",
+    "new-agent": "tsx scripts/new-agent.ts"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

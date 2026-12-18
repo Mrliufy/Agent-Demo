@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // 默认模型：换成你账号下可用的 provider/model（`opencode models` 查看）
+  "model": "opencode/deepseek-v4.1-flash-free",
+
+  // 新会话默认进入的 agent，必须在 .opencode/agents/ 里存在
+  "default_agent": "architect",
+
+  // 全局兜底权限：agent 自己的 rules 会在这些规则之后追加，最后匹配的规则生效
+  "permissions": [
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "read", "resource": "**/.env*", "effect": "ask" },
+    { "action": "read", "resource": "**/*.pem", "effect": "ask" }
+  ],
+
+  "watcher": {
+    "ignore": ["node_modules/**", "dist/**"]
+  }
+}
